@@ -1,0 +1,12 @@
+# The paper runs used the NGC PyTorch container (see Dockerfile) with NVIDIA APEX installed.
+torch
+torchvision
+numpy
+pandas
+pytz
+tqdm
+tensorboard
+pulp
+pyomo
+# NVIDIA APEX is required for training (apex.amp and apex.parallel.DistributedDataParallel):
+#   https://github.com/NVIDIA/apex#quick-start

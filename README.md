@@ -27,6 +27,7 @@ This repository contains the official implementation of MDP method introduced in
 Please check the LICENSE file. HALP may be used non-commercially, meaning for research or evaluation purposes only. For business inquiries, please contact researchinquiries@nvidia.com.
 
 ## 📢 News
+- [2026/12] SSD (2D object detection on Pascal VOC) code is now available in [`ssd/`](ssd).
 - [2025/09] Release license obtained. ResNet50 and ablation study code are now available; remaining code will be cleaned up and released soon.
 - [2025/06] I presented MDP in a [CVPR 2025 tutorial](https://cvpr.thecvf.com/virtual/2025/tutorial/35921) on Full-Stack, GPU-based Acceleration of Deep Learning and Foundation Models. You can watch the [tutorial video here](https://youtu.be/ktBT_SkrYHU)!
 
