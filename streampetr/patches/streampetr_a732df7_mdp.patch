@@ -1,0 +1,32 @@
+diff --git a/projects/mmdet3d_plugin/core/apis/mmdet_train.py b/projects/mmdet3d_plugin/core/apis/mmdet_train.py
+index bed0e5a..3f13a5e 100644
+--- a/projects/mmdet3d_plugin/core/apis/mmdet_train.py
++++ b/projects/mmdet3d_plugin/core/apis/mmdet_train.py
+@@ -200,5 +200,11 @@ def custom_train_detector(model,
+         runner.resume(cfg.resume_from)
+     elif cfg.load_from:
+         runner.load_checkpoint(cfg.load_from)
++
++    # MDP: register the pruning hook when the config defines `mdp_prune` (see prune/prune.py).
++    if cfg.get('mdp_prune', None) is not None:
++        from prune.prune import PruneHook
++        prune_hook = PruneHook(runner.model.module.img_backbone, cfg.work_dir, **cfg.mdp_prune)
++        runner.register_hook(prune_hook)
+     runner.run(data_loaders, cfg.workflow)
+ 
+diff --git a/projects/mmdet3d_plugin/models/utils/petr_transformer.py b/projects/mmdet3d_plugin/models/utils/petr_transformer.py
+index 6c05543..aab9e19 100644
+--- a/projects/mmdet3d_plugin/models/utils/petr_transformer.py
++++ b/projects/mmdet3d_plugin/models/utils/petr_transformer.py
+@@ -26,7 +26,10 @@ from mmcv.cnn.bricks.registry import (ATTENTION,TRANSFORMER_LAYER,
+ from mmcv.utils import deprecated_api_warning, ConfigDict
+ import copy
+ from torch.nn import ModuleList
+-from .attention import FlashMHA
++try:
++    from .attention import FlashMHA
++except ImportError:  # flash-attn is optional; MDP configs use PETRMultiheadAttention
++    FlashMHA = None
+ import torch.utils.checkpoint as cp
+ 
+ from mmcv.runner import auto_fp16
