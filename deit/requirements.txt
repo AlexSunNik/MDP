@@ -1,0 +1,13 @@
+# Tested for import/--help with torch 2.x and timm 0.4.12; the paper runs used an NGC PyTorch container.
+torch
+torchvision
+timm==0.4.12
+einops
+numpy
+scipy
+pyomo
+tensorboard
+tensorboardX
+matplotlib
+torch-pruning
+# optional: torch-tensorrt (only for benchmark_speed_trt.py)
