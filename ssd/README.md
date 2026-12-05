@@ -8,11 +8,11 @@ MDP prunes channels and whole residual blocks of the backbone together, under a 
 
 Speedup is measured on an NVIDIA TITAN V and is relative to the dense model.
 
-| Model | mAP | Speedup |
-|---|---|---|
-| SSD512-RN50 (dense) | 78.0 | 1.00× |
-| MDP | 80.0 | 1.84× |
-| MDP | 79.2 | 2.14× |
+| Model | `PRUNE_RATIO` | mAP | Speedup |
+|---|---|---|---|
+| SSD512-RN50 (dense) | – | 78.0 | 1.00× |
+| MDP | 0.7 | 80.0 | 1.84× |
+| MDP | 0.8 | 79.2 | 2.14× |
 
 See Figure 3 of the paper for the full speed vs. mAP Pareto frontier.
 
@@ -63,7 +63,7 @@ PRUNE_RATIO=0.7 \
 bash scripts/train_mdp.sh
 ```
 
-- `PRUNE_RATIO` is the fraction of the dense model's estimated latency to **remove**. Raise it for a faster, smaller model.
+- `PRUNE_RATIO` is the fraction of the dense model's estimated latency to **remove**: `0.7` and `0.8` give the two rows of the table above. Raise it for a faster, smaller model.
 - The script starts from the dense checkpoint, prunes the backbone between epochs `PRUNE_START`=0 and `PRUNE_END`=200, and keeps training to epoch 900. The default is 8 GPUs (`GPUS`).
 - Outputs go to `${OUTPUT_DIR}/<timestamp>/` (default `./results/<timestamp>/`):
   - `VOC_checkpoints/epoch_*.pth`: training checkpoints
